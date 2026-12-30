@@ -1,0 +1,7 @@
+{
+  "high_risk_cgpa_below": 5.5,
+  "high_risk_backlogs_above": 1,
+  "high_risk_dropout_prob_above": 65.0,
+  "medium_risk_cgpa_below": 7.0,
+  "medium_risk_attendance_below": 75.0
+}

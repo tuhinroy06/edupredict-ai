@@ -1,0 +1,137 @@
+{
+  "datasets": [
+    {
+      "id": "UCI-697",
+      "name": "Predict Students' Dropout and Academic Success (Realinho et al.)",
+      "records_total": 4424,
+      "records_used": 4244,
+      "role": "Dropout Risk Classifier",
+      "source": "UCI Machine Learning Repository"
+    },
+    {
+      "id": "UCI-320",
+      "name": "Student Performance Dataset (Cortez & Silva)",
+      "records_total": 1044,
+      "records_used": 1044,
+      "role": "Next-Semester CGPA Regressor",
+      "source": "UCI Machine Learning Repository"
+    }
+  ],
+  "total_training_records": 5288,
+  "regressor_metrics": {
+    "algorithm": "RandomForestRegressor (150 trees, max_depth=8, min_samples_leaf=3)",
+    "r2_score": 0.8266,
+    "mae": 0.4757,
+    "rmse": 0.8186,
+    "cv_5fold_r2": 0.8467,
+    "cv_5fold_mae": 0.4409,
+    "cv_5fold_rmse": 0.7313,
+    "train_samples": 835,
+    "test_samples": 209,
+    "feature_importances": {
+      "Current CGPA": 0.0188,
+      "Attendance %": 0.0698,
+      "Avg Internal Marks": 0.904,
+      "Failed Backlogs": 0.0074
+    }
+  },
+  "classifier_metrics": {
+    "algorithm": "RandomForestClassifier (150 trees, max_depth=5, min_samples_leaf=10)",
+    "accuracy": 0.8198,
+    "train_samples": 3395,
+    "test_samples": 849,
+    "feature_importances": {
+      "Current CGPA": 0.0416,
+      "Attendance %": 0.3731,
+      "Avg Internal Marks": 0.2117,
+      "Failed Backlogs": 0.3735
+    }
+  },
+  "baseline_comparison": [
+    {
+      "model": "Cohort Average Baseline",
+      "mae": 1.4694,
+      "rmse": 1.974,
+      "r2": -0.0082
+    },
+    {
+      "model": "Current CGPA Persistence",
+      "mae": 0.7608,
+      "rmse": 1.2218,
+      "r2": 0.6138
+    },
+    {
+      "model": "Linear Regression",
+      "mae": 0.477,
+      "rmse": 0.8623,
+      "r2": 0.8076
+    },
+    {
+      "model": "Single Decision Tree",
+      "mae": 0.4589,
+      "rmse": 0.8007,
+      "r2": 0.8341
+    },
+    {
+      "model": "RandomForestRegressor (EduPredict AI)",
+      "mae": 0.4757,
+      "rmse": 0.8186,
+      "r2": 0.8266
+    }
+  ],
+  "risk_confusion_matrix": {
+    "labels": [
+      "LOW RISK",
+      "MEDIUM RISK",
+      "HIGH RISK"
+    ],
+    "confusion_matrix": [
+      [
+        40,
+        11,
+        0
+      ],
+      [
+        0,
+        57,
+        10
+      ],
+      [
+        0,
+        3,
+        88
+      ]
+    ],
+    "per_class": [
+      {
+        "category": "LOW RISK",
+        "precision": 1.0,
+        "recall": 0.7843,
+        "f1": 0.8791,
+        "support": 51
+      },
+      {
+        "category": "MEDIUM RISK",
+        "precision": 0.8028,
+        "recall": 0.8507,
+        "f1": 0.8261,
+        "support": 67
+      },
+      {
+        "category": "HIGH RISK",
+        "precision": 0.898,
+        "recall": 0.967,
+        "f1": 0.9312,
+        "support": 91
+      }
+    ]
+  },
+  "risk_policy": {
+    "high_risk_cgpa_below": 5.5,
+    "high_risk_backlogs_above": 1,
+    "high_risk_dropout_prob_above": 65.0,
+    "medium_risk_cgpa_below": 7.0,
+    "medium_risk_attendance_below": 75.0
+  },
+  "trained_at": "2026-12-30T15:55:54.582089Z"
+}
